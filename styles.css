@@ -1,0 +1,271 @@
+/* =====================================================
+   YST ELITE PLANNER PRO | Ultimate Mobile/Web Design
+   ===================================================== */
+
+:root {
+    --primary: #007AFF;
+    --secondary: #5856D6;
+    --success: #34C759;
+    --danger: #FF3B30;
+    --warning: #FF9500;
+    --bg-body: #F2F2F7;
+    --bg-card: #FFFFFF;
+    --text-main: #000000;
+    --text-sub: #8E8E93;
+    --trans-blur: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="dark"] {
+    --bg-body: #000000;
+    --bg-card: #1C1C1E;
+    --text-main: #FFFFFF;
+    --text-sub: #98989D;
+    --trans-blur: rgba(28, 28, 30, 0.7);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Tajawal", sans-serif;
+    background: var(--bg-body);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- NAVIGATION / HEADER --- */
+header {
+    padding: 60px 25px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-body);
+    z-index: 100;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+/* --- SCREENS --- */
+.screen-container {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    padding: 0 20px 120px;
+    display: none;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- DASHBOARD CARDS --- */
+.summary-card {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 28px;
+    padding: 25px;
+    color: white;
+    margin-bottom: 25px;
+    box-shadow: 0 15px 35px rgba(0, 122, 255, 0.2);
+}
+
+.summary-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- TASK ITEMS (ELITE) --- */
+.task-item {
+    background: var(--bg-card);
+    border-radius: 22px;
+    padding: 18px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.task-item:active {
+    transform: scale(0.98);
+}
+
+.priority-indicator {
+    width: 5px;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.p-high {
+    background: var(--danger);
+}
+
+.p-med {
+    background: var(--warning);
+}
+
+.p-low {
+    background: var(--success);
+}
+
+.check-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    border: 2.5px solid var(--text-sub);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.task-item.done .check-btn {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+}
+
+.task-item.done .task-title {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+/* --- FLOATING BOTTOM NAV --- */
+.bottom-nav {
+    position: fixed;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+    height: 75px;
+    background: var(--trans-blur);
+    backdrop-filter: blur(25px);
+    border-radius: 35px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-sub);
+    opacity: 0.6;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.nav-item.active {
+    color: var(--primary);
+    opacity: 1;
+}
+
+.nav-icon {
+    font-size: 1.6rem;
+}
+
+.fab-btn {
+    width: 65px;
+    height: 65px;
+    background: var(--text-main);
+    color: var(--bg-body);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    transform: translateY(-25px);
+    border: 5px solid var(--bg-body);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* --- POMODORO ELITE --- */
+.pomo-circle {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 10px solid var(--bg-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 40px auto;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+}
+
+.pomo-time {
+    font-size: 4.5rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- INSTALL POPUPS --- */
+.install-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    padding: 20px;
+}
+
+.install-card {
+    background: var(--bg-card);
+    width: 100%;
+    max-width: 400px;
+    border-radius: 35px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* --- ANIMATIONS --- */
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+.sheet-content {
+    animation: slideUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}

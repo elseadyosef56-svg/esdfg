@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>YST Elite Planner Pro</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#F2F2F7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2693/2693507.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-theme="light">
+
+    <!-- GLOBAL HEADER -->
+    <header>
+        <div>
+            <h1 id="dashGreeting">مرحباً يوسف</h1>
+            <p style="font-size: 0.8rem; color: var(--text-sub); margin: 0; font-weight: bold;">YST AI Engine v6.0</p>
+        </div>
+        <div onclick="toggleTheme()" style="font-size: 1.5rem; cursor: pointer;">🌓</div>
+    </header>
+
+    <div class="screen-container">
+
+        <!-- DASHBOARD SCREEN -->
+        <div id="dashboard" class="screen active">
+            <div class="summary-card">
+                <div class="summary-flex">
+                    <div>
+                        <div style="font-weight: 800; font-size: 1.4rem;" id="dashSummary">0/0 مهام منجزة</div>
+                        <div style="opacity: 0.8; font-size: 0.8rem;">أداء اليوم رائع! 🔥</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2 style="margin: 0; font-size: 1.2rem;">مهام اليوم</h2>
+                <span style="color: var(--primary); font-weight: bold; font-size: 0.8rem;">عرض الكل</span>
+            </div>
+
+            <div id="tasksContainer">
+                <!-- Tasks will appear here -->
+            </div>
+        </div>
+
+        <!-- POMODORO SCREEN -->
+        <div id="pomodoro" class="screen">
+            <div class="pomo-circle">
+                <div class="pomo-time" id="pomoTimeDisplay">25:00</div>
+                <div style="opacity: 0.6; font-weight: bold;">جلسة تركيز</div>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+                <button class="pomo-btn" id="pomoToggleBtn" onclick="togglePomo()">▶ Start</button>
+            </div>
+            <p style="text-align: center; margin-top: 30px; opacity: 0.5; padding: 0 40px;">
+                التركيز هو سر الإنتاجية. ابدأ الجلسة وأغلق المشتتات.
+            </p>
+        </div>
+
+        <!-- OTHER SCREENS PLACEHOLDERS -->
+        <div id="calendar" class="screen">
+            <h2>التقويم قريباً</h2>
+        </div>
+        <div id="settings" class="screen">
+            <h2>الإعدادات قريباً</h2>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION DOCK -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="navigateTo('dashboard')">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">الرئيسية</span>
+        </div>
+        <div class="nav-item" onclick="navigateTo('calendar')">
+            <span class="nav-icon">📅</span>
+            <span class="nav-text">التقويم</span>
+        </div>
+
+        <div class="fab-btn" onclick="document.getElementById('addModal').style.display='flex'">＋</div>
+
+        <div class="nav-item" onclick="navigateTo('pomodoro')">
+            <span class="nav-icon">⏱️</span>
+            <span class="nav-text">تركيز</span>
+        </div>
+        <div class="nav-item" onclick="navigateTo('settings')">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-text">إعدادات</span>
+        </div>
+    </nav>
+
+    <!-- ADD TASK MODAL (SHEET) -->
+    <div id="addModal" class="install-popup">
+        <div class="install-card sheet-content">
+            <h2 style="margin-top: 0;">مهمة جديدة ✨</h2>
+            <p style="font-size: 0.8rem; color: var(--text-sub); margin-bottom: 20px;">اكتب المهمة والوقت (مثل: اجتماع
+                عاجل 4:30)</p>
+            <input type="text" id="taskInput" placeholder="ما هي خطتك؟"
+                style="width: 100%; padding: 18px; border-radius: 18px; border: none; background: var(--bg-body); font-size: 1.1rem; margin-bottom: 20px; color: var(--text-main);">
+            <button class="pomo-btn" style="width: 100%; padding: 18px;" onclick="addTask()">إضافة للمخطط</button>
+            <div onclick="document.getElementById('addModal').style.display='none'"
+                style="margin-top: 15px; opacity: 0.5; font-weight: bold; cursor: pointer;">إلغاء</div>
+        </div>
+    </div>
+
+    <!-- ANDROID INSTALL POPUP -->
+    <div id="androidInstallPopup" class="install-popup">
+        <div class="install-card">
+            <span class="install-icon" style="font-size: 4rem; display: block; margin-bottom: 15px;">📲</span>
+            <h2>تثبيت YST Planner Pro</h2>
+            <p style="opacity: 0.7; font-size: 0.9rem;">ثبّت التطبيق على شاشتك للحصول على إشعارات فورية وتجربة أسرع بدون
+                متصفح.</p>
+            <button class="pomo-btn" style="width: 100%; margin-top: 15px;" onclick="installAndroid()">تثبيت
+                الآن</button>
+            <div onclick="this.parentElement.parentElement.style.display='none'"
+                style="margin-top: 15px; opacity: 0.5; cursor: pointer;">لاحقاً</div>
+        </div>
+    </div>
+
+    <!-- iOS INSTALL POPUP (Instructional) -->
+    <div id="iosInstallPopup" class="install-popup">
+        <div class="install-card">
+            <span style="font-size: 4rem; display: block; margin-bottom: 15px;">📱</span>
+            <h2>تثبيت على iPhone</h2>
+            <p style="opacity: 0.8; line-height: 1.6;">
+                1. اضغط على زر <b>مشاركة (Share)</b> في المتصفح بالأسفل <br>
+                2. اختر <b>"إضافة للشاشة الرئيسية" (Add to Home Screen)</b> <br>
+                3. اضغط <b>"إضافة" (Add)</b> في الزاوية العلوية.
+            </p>
+            <button class="pomo-btn" style="width: 100%; margin-top: 15px;"
+                onclick="this.parentElement.parentElement.style.display='none'">فهمت!</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function toggleTheme() {
+            STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
+            document.body.dataset.theme = STATE.theme;
+            saveData();
+        }
+        function closeAddModal() { document.getElementById('addModal').style.display = 'none'; }
+    </script>
+</body>
+
+</html>
